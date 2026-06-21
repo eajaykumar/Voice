@@ -1,6 +1,7 @@
 package voice.features.playbackScreen.view
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import voice.core.data.BookId
@@ -73,41 +75,46 @@ internal fun BookPlayContent(
       }
     }
   } else {
-    Column(Modifier.padding(contentPadding)) {
-      CoverRow(
-        bookId = bookId,
-        onPlayClick = onPlayClick,
-        cover = viewState.cover,
-        sleepTimerState = viewState.sleepTimerState,
-        modifier = Modifier
-          .fillMaxWidth()
-          .weight(1F)
-          .padding(start = 16.dp, end = 16.dp, top = 8.dp),
-      )
-      viewState.chapterName?.let { chapterName ->
-        Spacer(modifier = Modifier.size(16.dp))
-        ChapterRow(
-          chapterName = chapterName,
-          nextPreviousVisible = viewState.showPreviousNextButtons,
-          onSkipToNext = onSkipToNext,
-          onSkipToPrevious = onSkipToPrevious,
-          onCurrentChapterClick = onCurrentChapterClick,
+    BoxWithConstraints(
+      modifier = Modifier.padding(contentPadding),
+    ) {
+      val coverSize = minOf(maxWidth - 32.dp, maxHeight * 0.55f)
+      Column {
+        CoverRow(
+          bookId = bookId,
+          onPlayClick = onPlayClick,
+          cover = viewState.cover,
+          sleepTimerState = viewState.sleepTimerState,
+          modifier = Modifier
+            .padding(top = 8.dp)
+            .size(coverSize)
+            .align(Alignment.CenterHorizontally),
         )
+        viewState.chapterName?.let { chapterName ->
+          Spacer(modifier = Modifier.size(16.dp))
+          ChapterRow(
+            chapterName = chapterName,
+            nextPreviousVisible = viewState.showPreviousNextButtons,
+            onSkipToNext = onSkipToNext,
+            onSkipToPrevious = onSkipToPrevious,
+            onCurrentChapterClick = onCurrentChapterClick,
+          )
+        }
+        Spacer(modifier = Modifier.size(20.dp))
+        SliderRow(
+          duration = viewState.duration,
+          playedTime = viewState.playedTime,
+          onSeek = onSeek,
+        )
+        Spacer(modifier = Modifier.size(16.dp))
+        PlaybackRow(
+          playing = viewState.playing,
+          onPlayClick = onPlayClick,
+          onRewindClick = onRewindClick,
+          onFastForwardClick = onFastForwardClick,
+        )
+        Spacer(modifier = Modifier.size(24.dp))
       }
-      Spacer(modifier = Modifier.size(20.dp))
-      SliderRow(
-        duration = viewState.duration,
-        playedTime = viewState.playedTime,
-        onSeek = onSeek,
-      )
-      Spacer(modifier = Modifier.size(16.dp))
-      PlaybackRow(
-        playing = viewState.playing,
-        onPlayClick = onPlayClick,
-        onRewindClick = onRewindClick,
-        onFastForwardClick = onFastForwardClick,
-      )
-      Spacer(modifier = Modifier.size(24.dp))
     }
   }
 }

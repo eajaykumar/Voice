@@ -35,7 +35,7 @@ internal fun Cover(
         )
       }
       .clip(RoundedCornerShape(20.dp)),
-    contentScale = ContentScale.Fit,
+    contentScale = ContentScale.Crop,
     model = cover,
     placeholder = painterResource(id = UiR.drawable.album_art),
     error = painterResource(id = UiR.drawable.album_art),
